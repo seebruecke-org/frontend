@@ -54,7 +54,7 @@ export default function AnnouncementBar() {
             {/* Image */}
             <div className="flex justify-center items-center max-w-xl">
               <Image
-                src="/human_rights_under_attack.jpg"
+                src="/human_rights_under_attack_square.jpg"
                 alt={locale === 'en' ? 'People holding signs saying Human Rights Under Attack' : 'Menschen halten Schilder auf denen Menschenrechte werden angegriffen steht'}
                 width={600}
                 height={600}
