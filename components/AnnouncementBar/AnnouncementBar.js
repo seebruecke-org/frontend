@@ -51,17 +51,16 @@ export default function AnnouncementBar() {
         {/* Body */}
         {isAnnouncementOpen && (
           <div className="flex flex-col md:flex-row gap-24 pt-12 pb-12 px-8 xl:px-0">
-            {/* Image * /}
+            {/* Image */}
             <div className="flex justify-center items-center max-w-xl">
               <Image
-                src="/socks.png"
-                alt={locale === 'en' ? 'For Freedom of Movement Seebrücke' : 'Für Bewegungsfreiheit Seebrücke'}
+                src="/human_rights_under_attack.jpg"
+                alt={locale === 'en' ? 'People holding signs saying Human Rights Under Attack' : 'Menschen halten Schilder auf denen Menschenrechte werden angegriffen steht'}
                 width={600}
                 height={600}
                 className="w-full h-auto rounded"
               />
             </div>
-            */}
 
             {/* Content */}
             <div className="flex flex-col justify-center">
