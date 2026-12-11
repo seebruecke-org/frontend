@@ -9,20 +9,20 @@ export default function Default(embed_data) {
   /*
     If the provider_name is SeebrueckeSafe (as we are Seebrücke already, and vouch for this
     not doing any nefarious tracking ^^),
-    if there is a URL, we embed that in an iframe;
+    if there is no HTML, we embed a URL in an iframe (if it has a height attribute, use that
+    directly as height, else use 800pt),
     if there is HTML, we show that directly!
 
     For all other providers, we first ask for consent
-
-    Then if there is consent, we either show HTML directly (if we have some to show),
-    or we do an embed of a URL, if we just have a URL
+    Then if there is consent, we do the same ^^
   */
 
   return (
     <div
       className="bg-orange-800 text-white ">
       {(embed_data.provider_name=='SeebrueckeSafe') && (embed_data.html == null) && (
-        <iframe style="width: 100%; height: 800pt;" src={ embed_data.url }></iframe>
+        <iframe style={ embed_data.height ? "width: 100%; height: " . embed_data.height + ";" : "width: 100%; height: 800pt;" }
+          src={ embed_data.url }></iframe>
       )}
       {(embed_data.provider_name=='SeebrueckeSafe') && (embed_data.html != null) && (
         <div dangerouslySetInnerHTML={{ __html: embed_data.html }}></div>
@@ -45,7 +45,8 @@ export default function Default(embed_data) {
         </div>
       )}
       {(embed_data.provider_name!='SeebrueckeSafe') && active && (embed_data.html == null) && (
-        <iframe style="width: 100%; height: 800pt;" src={ embed_data.url }></iframe>
+        <iframe style={ embed_data.height ? "width: 100%; height: " . embed_data.height + ";" : "width: 100%; height: 800pt;" }
+          src={ embed_data.url }></iframe>
       )}
       {(embed_data.provider_name!='SeebrueckeSafe') && active && (embed_data.html != null) && (
         <div dangerouslySetInnerHTML={{ __html: embed_data.html }}></div>
