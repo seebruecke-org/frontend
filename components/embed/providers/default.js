@@ -21,7 +21,7 @@ export default function Default(embed_data) {
     <div
       className="bg-orange-800 text-white ">
       {(embed_data.provider_name=='SeebrueckeSafe') && (embed_data.html == null) && (
-        <iframe style={ embed_data.height ? "width: 100%; height: " . embed_data.height + ";" : "width: 100%; height: 800pt;" }
+        <iframe style={ embed_data.height ? "width: 100%; height: " + embed_data.height + ";" : "width: 100%; height: 800pt;" }
           src={ embed_data.url }></iframe>
       )}
       {(embed_data.provider_name=='SeebrueckeSafe') && (embed_data.html != null) && (
@@ -45,7 +45,7 @@ export default function Default(embed_data) {
         </div>
       )}
       {(embed_data.provider_name!='SeebrueckeSafe') && active && (embed_data.html == null) && (
-        <iframe style={ embed_data.height ? "width: 100%; height: " . embed_data.height + ";" : "width: 100%; height: 800pt;" }
+        <iframe style={ embed_data.height ? "width: 100%; height: " + embed_data.height + ";" : "width: 100%; height: 800pt;" }
           src={ embed_data.url }></iframe>
       )}
       {(embed_data.provider_name!='SeebrueckeSafe') && active && (embed_data.html != null) && (
